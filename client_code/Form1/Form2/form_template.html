@@ -1,1 +1,16 @@
-<anvil-form layout="Procrastination_Prevention.Layouts.BaseLayout"></anvil-form>
+<anvil-form layout="Procrastination_Prevention.Layouts.BaseLayout">
+  <anvil-block slot="content">
+    <anvil-component type="ColumnPanel" name="intake_panel" prop:role="card">
+      <anvil-component type="Label" name="intro_label" prop:role="lede" prop:text="Tell us about your classes and assignment workload. Assignment work will fit within the daily study hours you enter, with a maximum of six scheduled hours per day."></anvil-component>
+      <anvil-component type="Label" name="class_count_label" prop:text="How many classes are you taking?"></anvil-component>
+      <anvil-component type="TextBox" name="class_count_box" prop:text=""></anvil-component>
+      <anvil-component type="Button" name="build_classes_button" prop:text="Add class details"></anvil-component>
+      <anvil-component type="RepeatingPanel" name="classes_panel" prop:item_template="Procrastination_Prevention.Form1.ClassEntry"></anvil-component>
+      <anvil-component type="Button" name="create_schedule_button" prop:text="Create my daily plan"></anvil-component>
+      <anvil-component type="Label" name="status_label" prop:text=""></anvil-component>
+    </anvil-component>
+  </anvil-block>
+  <anvil-block slot="title">
+    <anvil-component type="Label" name="title_label" prop:role="h1" prop:text="Your Class Workload"></anvil-component>
+  </anvil-block>
+</anvil-form>

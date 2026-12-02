@@ -1,5 +1,8 @@
 from ._anvil_designer import Form1Template
 from anvil import *
+import anvil.tables as tables
+import anvil.tables.query as q
+from anvil.tables import app_tables
 
 
 class Form1(Form1Template):
@@ -8,5 +11,4 @@ class Form1(Form1Template):
 
   @handle("button_1", "click")
   def button_1_click(self, **event_args):
-    """This method is called when the button is clicked"""
-    pass  # Write Code Here
+    open_form("Procrastination_Prevention.Form1.Form2")

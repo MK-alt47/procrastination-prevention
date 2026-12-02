@@ -110,6 +110,10 @@ a:focus {
   font-size: 18px;
 }
 
+.anvil-role-plan-summary {
+  white-space: pre-line;
+}
+
 .anvil-button > button {
   display: inline-flex;
   align-items: center;

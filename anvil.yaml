@@ -1,4 +1,81 @@
 allow_embedding: false
+db_schema:
+  assignments:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 180}
+      name: class_record
+      target: classes
+      type: link_single
+    - admin_ui: {order: 1, width: 150}
+      name: assignment_number
+      type: number
+    - admin_ui: {order: 2, width: 150}
+      name: estimated_minutes
+      type: number
+    - admin_ui: {order: 3, width: 150}
+      name: scheduled_minutes
+      type: number
+    - admin_ui: {order: 4, width: 160}
+      name: unscheduled_minutes
+      type: number
+    indexes: []
+    server: full
+    title: Assignments
+  classes:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 180}
+      name: study_plan
+      target: study_plans
+      type: link_single
+    - admin_ui: {order: 1, width: 180}
+      name: class_name
+      type: string
+    - admin_ui: {order: 2, width: 160}
+      name: daily_study_hours
+      type: number
+    - admin_ui: {order: 3, width: 140}
+      name: class_order
+      type: number
+    indexes: []
+    server: full
+    title: Classes
+  study_plans:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 180}
+      name: created_at
+      type: datetime
+    - admin_ui: {order: 1, width: 140}
+      name: number_of_classes
+      type: number
+    - admin_ui: {order: 2, width: 150}
+      name: daily_limit_minutes
+      type: number
+    - admin_ui: {order: 3, width: 150}
+      name: planned_minutes
+      type: number
+    - admin_ui: {order: 4, width: 150}
+      name: unscheduled_minutes
+      type: number
+    indexes: []
+    server: full
+    title: Study plans
+  variables_needed_to_create_schedule__:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 200}
+      client_hidden: false
+      name: Hours_at_school
+      type: number
+    - admin_ui: {order: 1, width: 200}
+      client_hidden: false
+      name: Number_of_Classes
+      type: number
+    indexes: []
+    server: full
+    title: 'Variables needed to create schedule: '
 metadata: {title: 'Procrastination Prevention '}
 name: Procrastination Prevention
 package_name: Procrastination_Prevention
@@ -10,4 +87,5 @@ services:
 - client_config: {enable_v2: true}
   server_config: {}
   source: /runtime/services/tables.yml
+- {source: /runtime/services/anvil/tests.yml}
 startup: {module: Form1, type: form}
