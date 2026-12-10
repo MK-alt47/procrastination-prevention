@@ -1,10 +1,13 @@
 <anvil-form layout="Procrastination_Prevention.Layouts.BaseLayout">
   <anvil-block slot="content">
+    <!-- The result card contains the complete multi-line daily plan summary. -->
     <anvil-component type="ColumnPanel" name="result_panel" prop:role="card">
+      <!-- The plan-summary role preserves line breaks from the server response. -->
       <anvil-component type="Label" name="summary_label" prop:role="plan-summary" prop:text=""></anvil-component>
     </anvil-component>
   </anvil-block>
   <anvil-block slot="title">
+    <!-- Page title appears in the shared layout header. -->
     <anvil-component type="Label" name="title_label" prop:role="h1" prop:text="Your Daily Plan"></anvil-component>
   </anvil-block>
 </anvil-form>

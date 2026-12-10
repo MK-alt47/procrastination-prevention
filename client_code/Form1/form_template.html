@@ -1,18 +1,22 @@
 <anvil-form layout="Procrastination_Prevention.Layouts.BaseLayout">
+  <!-- The welcome form has no extra header actions. -->
   <anvil-block slot="actions"></anvil-block>
   <anvil-block slot="content">
+    <!-- Introductory copy explains the purpose of the app and its six-hour plan cap. -->
     <anvil-component type="ColumnPanel" name="column_panel_1" prop:role="card" designer:placeholder="Add components here"></anvil-component>
     <anvil-component type="RichText" name="rich_text_1" prop:font="impact" prop:content="Do you know when you have to get something done but you just can't do it? 
 
        "></anvil-component>
     <anvil-component type="Label" name="label_2" prop:font="impact" prop:text="                                   We all suffer from what we call procrastination, but for some, it can get really bad. And there are times when we need help but don't know how to receive it. " prop:bold="false" prop:italic="false" prop:underline="false" prop:visible="true"></anvil-component>
     <anvil-component type="XYPanel" name="xy_panel_1" prop:height="246">
+      <!-- This button is wired in Form1 Python to open the workload questionnaire. -->
       <anvil-component type="Button" name="button_1" prop:text="Click Here to create your Schedule " container:x="30.999984741210938" container:y="133.39584350585938" container:width="319"></anvil-component>
       <anvil-component type="Label" name="label_3" prop:font="impact" prop:font_size="20" prop:text=" That is why we are here, to aid you in your fight against Procrastination. We will help you ensure Prevention " container:x="104.33331298828125" container:y="0.66668701171875" container:width="716.3125"></anvil-component>
       <anvil-component type="Label" name="label_4" prop:font="impact" prop:font_size="19" prop:italic="false" prop:text="Tell us your classes, daily study hours outside class, and assignment estimates. Your daily plan will schedule up to six hours of work." container:x="95.66665649414062" container:y="60.062469482421875" container:width="682.65625"></anvil-component>
     </anvil-component>
   </anvil-block>
   <anvil-block slot="title">
+    <!-- The shared page layout places the app title in its header. -->
     <anvil-component type="Label" name="label_1" prop:role="h1" prop:text="Procrastination 
                          Prevention
 " prop:font="impact"></anvil-component>

@@ -1,8 +1,11 @@
+"""Server tests for schedule caps, class budgets, and validation atomicity."""
+
 from Procrastination_Prevention.Schedule import create_daily_schedule
 from anvil.tables import app_tables
 
 
 def test_daily_schedule_never_exceeds_six_hours_and_respects_class_budgets():
+  """The daily cap wins when class study budgets add up to more than six hours."""
   result = create_daily_schedule([
     {
       "class_name": "Cap Test Biology",
@@ -36,6 +39,7 @@ def test_daily_schedule_never_exceeds_six_hours_and_respects_class_budgets():
 
 
 def test_assignments_fit_within_a_shorter_daily_study_budget():
+  """Assignment time is also capped by the hours entered for its class."""
   result = create_daily_schedule([
     {
       "class_name": "Short Budget History",
@@ -55,6 +59,7 @@ def test_assignments_fit_within_a_shorter_daily_study_budget():
 
 
 def test_zero_assignments_are_saved_without_assignment_rows():
+  """A zero-assignment class is saved without creating assignment records."""
   result = create_daily_schedule([
     {
       "class_name": "Empty Workload Art",
@@ -73,6 +78,7 @@ def test_zero_assignments_are_saved_without_assignment_rows():
 
 
 def test_invalid_class_data_does_not_save_a_partial_plan():
+  """Invalid input returns a message before any plan row is persisted."""
   plans_before = len(list(app_tables.study_plans.search()))
 
   result = create_daily_schedule([

@@ -1,10 +1,14 @@
 <anvil-form container="ColumnPanel">
+  <!-- The class name identifies this repeated workload section. -->
   <anvil-component type="Label" name="class_name_label" prop:text="Class name"></anvil-component>
   <anvil-component type="TextBox" name="class_name_box" writeback:text="self.item['class_name']"></anvil-component>
+  <!-- This is the class-specific daily study budget outside scheduled class time. -->
   <anvil-component type="Label" name="daily_hours_label" prop:text="Hours per day you can study outside class"></anvil-component>
   <anvil-component type="TextBox" name="daily_hours_box" writeback:text="self.item['daily_hours']"></anvil-component>
+  <!-- Assignment count and estimate determine how much work the planner can allocate. -->
   <anvil-component type="Label" name="assignment_count_label" prop:text="Number of assignments in this class"></anvil-component>
   <anvil-component type="TextBox" name="assignment_count_box" writeback:text="self.item['assignment_count']"></anvil-component>
+  <!-- The estimate is entered once and used for each assignment in this class. -->
   <anvil-component type="Label" name="minutes_per_assignment_label" prop:text="Estimated minutes for each assignment"></anvil-component>
   <anvil-component type="TextBox" name="minutes_per_assignment_box" writeback:text="self.item['minutes_per_assignment']"></anvil-component>
 </anvil-form>

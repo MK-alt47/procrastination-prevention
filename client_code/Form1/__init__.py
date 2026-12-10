@@ -1,4 +1,5 @@
-# This is all the imports required to form the template and componets needed for Anvil Specificaly. 
+"""Welcome page that routes the user into the schedule questionnaire."""
+
 from ._anvil_designer import Form1Template
 from anvil import *
 import anvil.tables as tables
@@ -8,9 +9,10 @@ from anvil.tables import app_tables
 
 class Form1(Form1Template):
   def __init__(self, **properties):
+    """Initialize the welcome form using its generated Anvil template."""
     super().__init__(**properties)
 
-  # This button takes the user to the second form where they will complete the survey.
+  # The welcome page's main button starts the schedule intake flow.
   @handle("button_1", "click")
   def button_1_click(self, **event_args):
     open_form("Procrastination_Prevention.Form1.Form2")

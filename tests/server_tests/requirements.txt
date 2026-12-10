@@ -1,1 +1,2 @@
+# Pytest is used by the Anvil server test suite.
 pytest==9.2.0

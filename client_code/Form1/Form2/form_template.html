@@ -1,16 +1,23 @@
 <anvil-form layout="Procrastination_Prevention.Layouts.BaseLayout">
   <anvil-block slot="content">
+    <!-- The intake card groups the class-count prompt, repeated fields, and submit action. -->
     <anvil-component type="ColumnPanel" name="intake_panel" prop:role="card">
+      <!-- Explain that assignment work is limited by entered study time and the six-hour cap. -->
       <anvil-component type="Label" name="intro_label" prop:role="lede" prop:text="Tell us about your classes and assignment workload. Assignment work will fit within the daily study hours you enter, with a maximum of six scheduled hours per day."></anvil-component>
+      <!-- The class count determines how many ClassEntry forms the RepeatingPanel creates. -->
       <anvil-component type="Label" name="class_count_label" prop:text="How many classes are you taking?"></anvil-component>
       <anvil-component type="TextBox" name="class_count_box" prop:text=""></anvil-component>
       <anvil-component type="Button" name="build_classes_button" prop:text="Add class details"></anvil-component>
+      <!-- Each item uses the ClassEntry Form and writes entered values back to its item dict. -->
       <anvil-component type="RepeatingPanel" name="classes_panel" prop:item_template="Procrastination_Prevention.Form1.ClassEntry"></anvil-component>
+      <!-- Submit sends the collected class items to the server-side planner. -->
       <anvil-component type="Button" name="create_schedule_button" prop:text="Create my daily plan"></anvil-component>
+      <!-- User-correctable input and server validation messages appear here. -->
       <anvil-component type="Label" name="status_label" prop:text=""></anvil-component>
     </anvil-component>
   </anvil-block>
   <anvil-block slot="title">
+    <!-- Page title appears in the shared layout header. -->
     <anvil-component type="Label" name="title_label" prop:role="h1" prop:text="Your Class Workload"></anvil-component>
   </anvil-block>
 </anvil-form>

@@ -110,6 +110,7 @@ a:focus {
   font-size: 18px;
 }
 
+/* Preserve the server summary's line breaks when Label renders the plan text. */
 .anvil-role-plan-summary {
   white-space: pre-line;
 }
