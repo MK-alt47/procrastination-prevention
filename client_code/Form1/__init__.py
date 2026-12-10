@@ -16,3 +16,4 @@ class Form1(Form1Template):
   @handle("button_1", "click")
   def button_1_click(self, **event_args):
     open_form("Procrastination_Prevention.Form1.Form2")
+    #Above snippet takes the user to the new form
