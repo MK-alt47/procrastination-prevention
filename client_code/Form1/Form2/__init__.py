@@ -51,3 +51,8 @@ class Form2(Form2Template):
       "Procrastination_Prevention.Form1.ScheduleResult",
       summary=result["summary"],
     )
+
+  @handle("class_count_box", "pressed_enter")
+  def class_count_box_pressed_enter(self, **event_args):
+    """This method is called when the user presses Enter in this text box"""
+    pass  # Write Code Here
